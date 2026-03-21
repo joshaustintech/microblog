@@ -2,7 +2,7 @@
 
 A dead simple microblog built with Ruby on Rails 8.
 
-![Microblog homepage](https://github.com/user-attachments/assets/d31fccd7-5f52-41c7-9f17-d90dac67835d)
+![Microblog homepage](docs/readme-home.png)
 
 ## Features
 
