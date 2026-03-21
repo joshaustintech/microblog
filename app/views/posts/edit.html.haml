@@ -1,6 +1,14 @@
 - content_for :title, "Edit Post – Microblog"
 
-.card.bg-base-100.shadow-sm
-  .card-body
-    %h2.card-title Edit Post
+.flex.items-center.gap-2.px-4.py-3{class: "border-b border-gray-200"}
+  = link_to post_path(@post), class: "p-2 -ml-2 rounded-full hover:bg-gray-100 transition-colors text-gray-700" do
+    %svg{xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", class: "w-5 h-5"}
+      %path{stroke_linecap: "round", stroke_linejoin: "round", stroke_width: "2", d: "M6 18L18 6M6 6l12 12"}
+  %span.font-bold.text-gray-900 Edit Post
+
+.flex.gap-3.px-4.py-3
+  .flex-shrink-0
+    .w-10.h-10.rounded-full.bg-primary.flex.items-center.justify-center.font-bold.text-base{class: "text-primary-content select-none"}
+      M
+  .flex-1
     = render "form", post: @post, cancel_path: post_path(@post), submit_label: "Update"

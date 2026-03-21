@@ -1,6 +1,9 @@
 - content_for :title, "Post – Microblog"
 
-.mb-4
-  = link_to "← Back", root_path, class: "btn btn-ghost btn-sm"
+.flex.items-center.gap-2.px-4.py-3{class: "border-b border-gray-200"}
+  = link_to root_path, class: "p-2 -ml-2 rounded-full hover:bg-gray-100 transition-colors text-gray-700" do
+    %svg{xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", class: "w-5 h-5"}
+      %path{stroke_linecap: "round", stroke_linejoin: "round", stroke_width: "2", d: "M15 19l-7-7 7-7"}
+  %span.font-bold.text-gray-900 Post
 
 = render "post_card", post: @post

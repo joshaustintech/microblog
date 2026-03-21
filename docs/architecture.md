@@ -47,11 +47,13 @@ app/
     user.rb                    ← has_secure_password, normalises email
     session.rb                 ← belongs_to :user
     current.rb                 ← CurrentAttributes (thread-local session/user)
+  helpers/
+    application_helper.rb      ← relative_time helper (Twitter-style: "2m", "4h", "21 Mar")
   views/
     layouts/application.html.haml
     posts/
-      _post_card.html.haml     ← reusable card; used on index + show
-      _form.html.haml          ← shared new/edit form; DRY
+      _post_card.html.haml     ← tweet-style row; used on index + show
+      _form.html.haml          ← shared new/edit compose form; DRY
       index / show / new / edit / feed.rss.builder
     sessions/new.html.haml     ← login form
 config/
