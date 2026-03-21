@@ -1,0 +1,20 @@
+.flex.gap-3.px-4.py-3{class: "border-b border-gray-200 hover:bg-gray-50/60 transition-colors"}
+  .flex-shrink-0
+    .w-10.h-10.rounded-full.bg-primary.flex.items-center.justify-center.font-bold.text-base{class: "text-primary-content select-none"}
+      M
+  .flex-1.min-w-0
+    .flex.items-baseline.gap-1.mb-1
+      %span.font-bold.text-gray-900{style: "font-size:15px"} Microblog
+      %span{class: "text-gray-500", style: "font-size:14px"}
+        ·
+        %time{datetime: post.created_at.iso8601, title: post.created_at.strftime("%B %-d, %Y · %-I:%M %p")}= relative_time(post.created_at)
+    %p{class: "text-gray-900 leading-snug break-words whitespace-pre-wrap", style: "font-size:15px"}= post.content
+    .flex.items-center.mt-2.gap-1
+      .flex-1
+      - if authenticated?
+        = link_to "Edit", edit_post_path(post), class: "p-1.5 rounded-full text-xs font-medium text-gray-400 hover:text-primary hover:bg-primary/10 transition-colors"
+        = button_to "Delete", post_path(post), method: :delete, data: { turbo_confirm: "Delete this post?" }, form: { class: "inline-flex" }, class: "p-1.5 rounded-full text-xs font-medium text-gray-400 hover:text-error hover:bg-error/10 transition-colors"
+      = link_to post_path(post), class: "p-1.5 rounded-full flex items-center gap-1 text-gray-400 hover:text-primary hover:bg-primary/10 transition-colors", title: "Share permalink" do
+        %svg{xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", class: "w-4 h-4"}
+          %path{stroke_linecap: "round", stroke_linejoin: "round", stroke_width: "1.5", d: "M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"}
+        %span{style: "font-size:13px"} Share

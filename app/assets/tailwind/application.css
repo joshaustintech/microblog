@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Twitter blue: #1d9bf0 ≈ oklch(0.64 0.17 231) */
+[data-theme="light"] {
+  --color-primary: oklch(0.64 0.17 231);
+  --color-primary-content: oklch(1 0 0);
+}

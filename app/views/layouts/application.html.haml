@@ -1,0 +1,33 @@
+!!!
+%html{lang: "en", "data-theme": "light"}
+  %head
+    %title= content_for(:title) || "Microblog"
+    %meta{name: "viewport", content: "width=device-width,initial-scale=1"}
+    %meta{name: "apple-mobile-web-app-capable", content: "yes"}
+    %meta{name: "application-name", content: "Microblog"}
+    %meta{name: "mobile-web-app-capable", content: "yes"}
+    = csrf_meta_tags
+    = csp_meta_tag
+    = yield :head
+    %link{rel: "icon", href: "/icon.png", type: "image/png"}
+    %link{rel: "alternate", type: "application/rss+xml", title: "Microblog RSS Feed", href: feed_path(format: :rss)}
+    = stylesheet_link_tag :app, "data-turbo-track": "reload"
+    = javascript_importmap_tags
+  %body.bg-white.min-h-screen
+    %header{class: "sticky top-0 z-10 bg-white/90 backdrop-blur-sm border-b border-gray-200"}
+      %div{class: "max-w-[600px] mx-auto px-4 h-14 flex items-center justify-between"}
+        %a.font-extrabold.text-xl.text-gray-900{href: root_path}
+          = content_for(:site_name) || "Microblog"
+        .flex.items-center.gap-2
+          - if authenticated?
+            = button_to "Sign Out", session_path, method: :delete, class: "btn btn-ghost btn-sm"
+          - else
+            = link_to "Sign In", new_session_path, class: "btn btn-primary btn-sm rounded-full px-5"
+    %div{class: "max-w-[600px] mx-auto border-x border-gray-200 min-h-screen"}
+      - if notice
+        .px-4.py-3{class: "bg-primary/10 text-sm text-primary border-b border-gray-200"}
+          = notice
+      - if alert
+        .px-4.py-3{class: "bg-error/10 text-sm text-error border-b border-gray-200"}
+          = alert
+      = yield

@@ -1,0 +1,12 @@
+= form_with model: post do |f|
+  = f.text_area :content, rows: 4, maxlength: 140,
+      class: "w-full resize-none text-gray-900 placeholder-gray-400 bg-transparent border-none outline-none",
+      style: "font-size:18px",
+      placeholder: "What's happening?"
+  - if post.errors[:content].any?
+    %p{class: "text-sm text-error mt-1"}= post.errors[:content].first
+  .flex.items-center.justify-between{class: "pt-3 border-t border-gray-100 mt-2"}
+    %span{class: "text-sm text-gray-400"} 140 characters max
+    .flex.gap-2
+      = link_to "Cancel", cancel_path, class: "btn btn-ghost btn-sm rounded-full"
+      = f.submit submit_label, class: "btn btn-primary btn-sm rounded-full px-5"
