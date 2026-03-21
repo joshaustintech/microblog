@@ -1,0 +1,18 @@
+- content_for :title, "Microblog"
+
+- if authenticated?
+  .flex.justify-end.mb-4
+    = link_to "New Post", new_post_path, class: "btn btn-primary"
+
+- if @posts.empty?
+  .hero.min-h-64
+    .hero-content.text-center
+      .max-w-md
+        %h1.text-3xl.font-bold Nothing here yet
+        %p.py-6 Be the first to post something!
+        - if authenticated?
+          = link_to "Write a Post", new_post_path, class: "btn btn-primary"
+- else
+  .flex.flex-col.gap-4
+    - @posts.each do |post|
+      = render "post_card", post: post

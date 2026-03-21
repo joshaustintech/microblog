@@ -1,0 +1,33 @@
+!!!
+%html{lang: "en", "data-theme": "light"}
+  %head
+    %title= content_for(:title) || "Microblog"
+    %meta{name: "viewport", content: "width=device-width,initial-scale=1"}
+    %meta{name: "apple-mobile-web-app-capable", content: "yes"}
+    %meta{name: "application-name", content: "Microblog"}
+    %meta{name: "mobile-web-app-capable", content: "yes"}
+    = csrf_meta_tags
+    = csp_meta_tag
+    = yield :head
+    %link{rel: "icon", href: "/icon.png", type: "image/png"}
+    %link{rel: "alternate", type: "application/rss+xml", title: "Microblog RSS Feed", href: feed_path(format: :rss)}
+    = stylesheet_link_tag :app, "data-turbo-track": "reload"
+    = javascript_importmap_tags
+  %body.min-h-screen.bg-base-200
+    %nav.navbar.bg-base-100.shadow-sm
+      .navbar-start
+        %a.btn.btn-ghost.text-xl{href: root_path}= content_for(:site_name) || "Microblog"
+      .navbar-end
+        - if authenticated?
+          = link_to "New Post", new_post_path, class: "btn btn-primary btn-sm mr-2"
+          = button_to "Sign Out", session_path, method: :delete, class: "btn btn-ghost btn-sm"
+        - else
+          = link_to "Sign In", new_session_path, class: "btn btn-ghost btn-sm"
+    .container.mx-auto.px-4.py-8.max-w-2xl
+      - if notice
+        .alert.alert-success.mb-4
+          %span= notice
+      - if alert
+        .alert.alert-error.mb-4
+          %span= alert
+      = yield

@@ -1,0 +1,15 @@
+- content_for :title, "Sign In – Microblog"
+
+.flex.justify-center
+  .card.bg-base-100.shadow-sm.w-full.max-w-sm
+    .card-body
+      %h2.card-title.justify-center Sign In
+      = form_with url: session_path do |f|
+        .form-control.mb-3
+          = f.label :email_address, "Email", class: "label label-text"
+          = f.email_field :email_address, autofocus: true, autocomplete: "email", class: "input input-bordered w-full"
+        .form-control.mb-4
+          = f.label :password, "Password", class: "label label-text"
+          = f.password_field :password, autocomplete: "current-password", class: "input input-bordered w-full"
+        .card-actions
+          = f.submit "Sign In", class: "btn btn-primary w-full"

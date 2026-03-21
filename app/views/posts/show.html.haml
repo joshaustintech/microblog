@@ -1,0 +1,6 @@
+- content_for :title, "Post – Microblog"
+
+.mb-4
+  = link_to "← Back", root_path, class: "btn btn-ghost btn-sm"
+
+= render "post_card", post: @post
