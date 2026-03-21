@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_21_065236) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_21_185000) do
   create_table "posts", force: :cascade do |t|
     t.string "content"
     t.datetime "created_at", null: false
@@ -30,8 +30,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_21_065236) do
     t.datetime "created_at", null: false
     t.string "email_address", null: false
     t.string "password_digest", null: false
+    t.string "password_reset_token_digest"
+    t.datetime "password_reset_sent_at"
     t.datetime "updated_at", null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
+    t.index ["password_reset_token_digest"], name: "index_users_on_password_reset_token_digest"
   end
 
   add_foreign_key "sessions", "users"

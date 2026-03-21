@@ -41,10 +41,16 @@ allow_unauthenticated_access only: [:index, :show, :feed]
 |------|------|
 | `app/controllers/concerns/authentication.rb` | Core session logic |
 | `app/controllers/sessions_controller.rb` | Login / logout |
-| `app/controllers/passwords_controller.rb` | Password reset (scaffolded) |
+| `app/controllers/passwords_controller.rb` | Password reset |
 | `app/models/user.rb` | `has_secure_password`, email normalisation |
 | `app/models/session.rb` | Session record |
 | `app/models/current.rb` | Thread-local current user/session |
 | `db/seeds.rb` | First-run admin creation |
 | `db/migrate/*_create_users.rb` | Users table schema |
 | `db/migrate/*_create_sessions.rb` | Sessions table schema |
+
+## Password reset
+
+- Rate limited (5 requests / 10 minutes) and always responds with a generic success message to avoid account discovery or griefing.
+- Generates a single-use, 30-minute token stored as a SHA-256 digest (`password_reset_token_digest` + `password_reset_sent_at`). Tokens are cleared after a successful reset and all sessions are revoked.
+- Reset links are emailed via `PasswordMailer` (`APP_HOST`/`APP_PROTOCOL` or `default_url_options[:host]` must be set). Tokens are also logged server-side for operational visibility.

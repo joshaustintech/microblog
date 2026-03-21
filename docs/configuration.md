@@ -9,6 +9,9 @@
 | `RAILS_ENV` | Rails internals | `development` | `development`, `test`, or `production` |
 | `SECRET_KEY_BASE` | `config/credentials.yml.enc` | from `master.key` | Cookie signing key; auto-managed by Rails credentials |
 | `DATABASE_URL` | Active Record | from `config/database.yml` | Override the SQLite path (rarely needed) |
+| `MAILER_FROM` | `ApplicationMailer` | `no-reply@microblog.local` | From-address for outbound email |
+| `APP_HOST` | `PasswordMailer` | `localhost` | Host used to build absolute URLs in reset emails |
+| `APP_PROTOCOL` | `PasswordMailer` | `https` | Protocol used to build absolute URLs in reset emails |
 
 ## Rails Credentials
 
@@ -52,6 +55,11 @@ The compiled output goes to `app/assets/builds/tailwind.css` (gitignored). Run:
 bin/rails tailwindcss:build         # one-off build
 bin/dev                             # build + watch (via Foreman + Procfile.dev)
 ```
+
+### CI / Docker gotchas (postmortem guardrails)
+
+- When adding security tools like `bundler-audit`, always update the lockfile with its dependencies (`bundle update bundler-audit`) so the lock includes `bundler (>= 1.2.0)`; otherwise `bundle install --deployment` fails in CI. The lockfile in this repo already contains the correct entry.
+- Docker builds precompile assets. Because `app/assets/tailwind/application.css` imports `@plugin "daisyui"`, the build stage must run `npm ci` before `rails assets:precompile` so the plugin exists in `node_modules/`. The Dockerfile now installs `nodejs`/`npm` and runs `npm ci`; keep this in place when editing the Dockerfile.
 
 ## Content Security Policy
 
