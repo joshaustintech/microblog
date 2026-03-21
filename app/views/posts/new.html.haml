@@ -3,14 +3,4 @@
 .card.bg-base-100.shadow-sm
   .card-body
     %h2.card-title New Post
-    = form_with model: @post do |f|
-      .form-control
-        = f.label :content, "What's on your mind?", class: "label label-text"
-        = f.text_area :content, rows: 3, maxlength: 140, class: "textarea textarea-bordered w-full", placeholder: "Share something..."
-        .label
-          - if @post.errors[:content].any?
-            %span.label-text-alt.text-error= @post.errors[:content].first
-          %span{class: "label-text-alt text-base-content/50"} 140 characters max
-      .card-actions.justify-end.mt-4
-        = link_to "Cancel", root_path, class: "btn btn-ghost"
-        = f.submit "Publish", class: "btn btn-primary"
+    = render "form", post: @post, cancel_path: root_path, submit_label: "Publish"
