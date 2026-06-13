@@ -85,10 +85,9 @@ GEM
     bindex (0.8.1)
     bootsnap (1.23.0)
       msgpack (~> 1.2)
-    brakeman (8.0.4)
+    brakeman (8.0.5)
       racc
     builder (3.3.0)
-    bundler (2.4.19)
     bundler-audit (0.9.3)
       bundler (>= 1.2.0)
       thor (~> 1.0)
